@@ -30,7 +30,7 @@
 
 
     <properties>
-        <xbatis-spring-boot-starter.version>1.10.15</xbatis-spring-boot-starter.version>
+        <xbatis-spring-boot-starter.version>1.10.17</xbatis-spring-boot-starter.version>
     </properties>
 
     <issueManagement>
