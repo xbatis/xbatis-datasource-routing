@@ -30,11 +30,12 @@ import org.springframework.beans.factory.support.BeanDefinitionBuilder;
 import org.springframework.beans.factory.support.BeanDefinitionRegistry;
 import org.springframework.beans.factory.support.BeanDefinitionRegistryPostProcessor;
 import org.springframework.boot.autoconfigure.AutoConfigureBefore;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.boot.context.properties.bind.Bindable;
 import org.springframework.boot.context.properties.bind.Binder;
-import org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.ApplicationContextAware;
 import org.springframework.context.annotation.Bean;
@@ -50,6 +51,13 @@ import java.util.*;
 @Configuration(proxyBeanMethods = false)
 @EnableConfigurationProperties(RoutingDataSourceProperties.class)
 @AutoConfigureBefore(value = DataSourceAutoConfiguration.class)
+@ConditionalOnExpression(
+        "T(org.springframework.boot.context.properties.bind.Binder)" +
+                ".get(environment)" +
+                ".bind('" + Config.PREFIX + ".routing', T(java.util.Map))" +
+                ".orElse(null)" +
+                "?.size() > 0"
+)
 @ConditionalOnProperty(prefix = Config.PREFIX, name = "enabled", havingValue = "true", matchIfMissing = true)
 public class RoutingDataSourceAutoConfiguration implements ApplicationContextAware, BeanDefinitionRegistryPostProcessor {
 
@@ -141,10 +149,14 @@ public class RoutingDataSourceAutoConfiguration implements ApplicationContextAwa
                 }
             }
             routingDataSources.put(entry.getKey(), dataSource);
-            DataSource finalDataSource = dataSource;
-            AbstractBeanDefinition beanDefinition = BeanDefinitionBuilder.genericBeanDefinition(DataSource.class, () -> finalDataSource).getBeanDefinition();
-            beanDefinition.setPrimary(false);
-            beanDefinitionRegistry.registerBeanDefinition(entry.getKey(), beanDefinition);
+
+            //注册到spring 容器里
+            if (routingDataSourceProperties.getRegisterBean()) {
+                DataSource finalDataSource = dataSource;
+                AbstractBeanDefinition beanDefinition = BeanDefinitionBuilder.genericBeanDefinition(DataSource.class, () -> finalDataSource).getBeanDefinition();
+                beanDefinition.setPrimary(false);
+                beanDefinitionRegistry.registerBeanDefinition(entry.getKey(), beanDefinition);
+            }
         });
 
         groupDataSourceMap.entrySet().forEach(groupEntry -> {
