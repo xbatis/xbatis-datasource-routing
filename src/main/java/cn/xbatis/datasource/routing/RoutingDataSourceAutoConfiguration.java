@@ -68,6 +68,7 @@ public class RoutingDataSourceAutoConfiguration implements ApplicationContextAwa
 
     @Primary
     @Bean(name = "dataSource")
+    @Role(BeanDefinition.ROLE_INFRASTRUCTURE)
     DataSource dataSource(RoutingDataSourceProperties routingDataSourceProperties) {
         Object primaryDataSource;
         if (StringUtils.hasText(routingDataSourceProperties.getPrimary())) {
