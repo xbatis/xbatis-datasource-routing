@@ -15,10 +15,13 @@
 package cn.xbatis.datasource.routing;
 
 import cn.xbatis.datasource.routing.dataSourceConfig.SeataMode;
+import org.springframework.beans.factory.config.BeanDefinition;
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.context.annotation.Role;
 
 import java.util.Map;
 
+@Role(BeanDefinition.ROLE_INFRASTRUCTURE)
 @ConfigurationProperties(prefix = Config.PREFIX)
 public class RoutingDataSourceProperties {
 

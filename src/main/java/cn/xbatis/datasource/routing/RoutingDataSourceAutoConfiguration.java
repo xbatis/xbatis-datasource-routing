@@ -32,10 +32,10 @@ import org.springframework.beans.factory.support.BeanDefinitionRegistryPostProce
 import org.springframework.boot.autoconfigure.AutoConfigureBefore;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
-import org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.boot.context.properties.bind.Bindable;
 import org.springframework.boot.context.properties.bind.Binder;
+import org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.ApplicationContextAware;
 import org.springframework.context.annotation.Bean;
@@ -64,10 +64,12 @@ public class RoutingDataSourceAutoConfiguration implements ApplicationContextAwa
     private final Logger logger = LoggerFactory.getLogger(RoutingDataSourceAutoConfiguration.class);
 
     private final Map<Object, Object> routingDataSources = new HashMap<>();
+
     private ApplicationContext applicationContext;
 
     @Primary
     @Bean(name = "dataSource")
+    @Role(BeanDefinition.ROLE_INFRASTRUCTURE)
     DataSource dataSource(RoutingDataSourceProperties routingDataSourceProperties) {
         Object primaryDataSource;
         if (StringUtils.hasText(routingDataSourceProperties.getPrimary())) {
