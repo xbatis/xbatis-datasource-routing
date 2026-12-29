@@ -1,17 +1,27 @@
 # English wiki: [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/xbatis/xbatis-datasource-routing)
 
 
-# 动态数据源（支持mybatis mapper接口）
+# 动态数据源(支持mybatis mapper 接口)
 ```
 该模块从xbatis独立而出，已经历多次迭代，可放心使用！！！
 ``` 
-## 1.maven引入
+## 1. springboot3 maven引入
 
 ```
 <dependency>
     <groupId>cn.xbatis</groupId>
     <artifactId>xbatis-datasource-routing</artifactId>
     <version>1.1.7</version>
+</dependency>
+```
+
+## 2. springboot4 maven引入
+
+```
+<dependency>
+    <groupId>cn.xbatis</groupId>
+    <artifactId>xbatis-datasource-routing</artifactId>
+    <version>1.1.7-spring-boot4</version>
 </dependency>
 ```
 
