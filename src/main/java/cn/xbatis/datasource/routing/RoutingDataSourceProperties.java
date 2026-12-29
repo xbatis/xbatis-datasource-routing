@@ -60,6 +60,11 @@ public class RoutingDataSourceProperties {
     private Boolean jdbcConfigDecrypt = false;
 
     /**
+     * 是否注册成spring bean；注意 AOT/NATIVE 不支持注册
+     */
+    private Boolean registerBean = false;
+
+    /**
      * 数据源 多个配置项
      */
     private Map<String, DataSourceProperties> routing;
@@ -136,5 +141,13 @@ public class RoutingDataSourceProperties {
 
     public void setSeataMode(SeataMode seataMode) {
         this.seataMode = seataMode;
+    }
+
+    public Boolean getRegisterBean() {
+        return registerBean;
+    }
+
+    public void setRegisterBean(Boolean registerBean) {
+        this.registerBean = registerBean;
     }
 }
